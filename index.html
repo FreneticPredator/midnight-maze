@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Midnight Maze</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="hud">
+      <div class="hud__group">
+        <span class="hud__label">Case File</span>
+        <span class="hud__value" id="scoreValue">0000</span>
+      </div>
+      <div class="hud__group">
+        <span class="hud__label">Lives</span>
+        <span class="hud__value" id="livesValue">3</span>
+      </div>
+      <div class="hud__group">
+        <span class="hud__label">Evidence</span>
+        <span class="hud__value" id="cluesValue">0 / 0</span>
+      </div>
+      <div class="hud__group hud__group--wide">
+        <span class="hud__label">Status</span>
+        <span class="hud__value hud__value--status" id="statusValue">Waiting in the rain</span>
+      </div>
+    </header>
+
+    <main class="stage-frame">
+      <canvas
+        id="gameCanvas"
+        width="576"
+        height="504"
+        aria-label="Midnight Maze game canvas"
+      ></canvas>
+
+      <section class="overlay overlay--visible" id="overlay" aria-live="polite">
+        <div class="panel">
+          <p class="panel__eyebrow">Noir Maze Chase</p>
+          <h1 class="panel__title" id="overlayTitle">Midnight Maze</h1>
+          <p class="panel__text" id="overlayText">
+            Sweep the alleys, gather every hidden clue, and stay ahead of the city's hired shadows.
+          </p>
+
+          <div class="panel__actions">
+            <button class="button" id="primaryButton" type="button">Start Case</button>
+            <button class="button button--ghost is-hidden" id="secondaryButton" type="button">Restart</button>
+          </div>
+
+          <div class="panel__notes" id="overlayHint">
+            Arrows / WASD to move, P to pause, R to restart after the case is closed.
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="status-strip">
+      <span>Move with <strong>WASD</strong> or <strong>Arrow Keys</strong></span>
+      <span><strong>P</strong> Pause</span>
+      <span><strong>R</strong> Restart after victory or defeat</span>
+    </footer>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
